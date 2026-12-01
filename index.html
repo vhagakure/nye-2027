@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=dinner-menu-cta">
-  <script src="script.js?v=dinner-infoline" defer></script>
+  <link rel="stylesheet" href="styles.css?v=danny-profile">
+  <script src="script.js?v=danny-profile" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -226,7 +226,10 @@
       </div>
       <ul class="lineup-gallery" id="lineup-gallery" aria-label="Manifesti dei DJ" role="list">
         <li class="lineup-card">
-          <img src="assets/danny-roma.webp?v=lineup-final" width="1080" height="1350" alt="Danny Roma" loading="lazy" decoding="async">
+          <button type="button" class="artist-trigger" aria-label="Scopri l’artista Danny Roma" aria-haspopup="dialog" aria-controls="artist-danny-roma">
+            <img src="assets/danny-roma.webp?v=lineup-final" width="1080" height="1350" alt="Danny Roma" loading="lazy" decoding="async">
+            <span>Scopri l’artista</span>
+          </button>
         </li>
         <li class="lineup-card">
           <img src="assets/marco-ninni.webp?v=lineup-final" width="1080" height="1350" alt="Marco Ninni" loading="lazy" decoding="async">
@@ -245,6 +248,29 @@
         <button type="button" aria-label="Zonno" aria-controls="lineup-gallery"></button>
       </div>
     </section>
+
+    <dialog class="artist-dialog" id="artist-danny-roma" aria-labelledby="artist-danny-title">
+      <form method="dialog" class="artist-close-form">
+        <button type="submit" class="artist-close" autofocus>Chiudi</button>
+      </form>
+      <div class="artist-dialog-scroll">
+        <div class="artist-profile">
+          <img class="artist-photo" src="assets/danny-roma-profile.webp" width="960" height="1440" alt="Ritratto di Danny Roma in luce ambrata" loading="lazy" decoding="async">
+          <div class="artist-content">
+            <p class="eyebrow">Latin House · Afro House</p>
+            <h2 id="artist-danny-title">Danny Roma</h2>
+            <p class="artist-lead">Dalle produzioni con Manrix alla console di Hï Ibiza con HUGEL.</p>
+            <dl class="artist-highlights">
+              <div><dt>Hï Ibiza</dt><dd>In console con Manrix al party Make The Girls Dance</dd></div>
+              <div><dt>Alicante</dt><dd>Oltre 4 milioni di stream con HUGEL e Tom Enzy</dd></div>
+              <div><dt>Marianela</dt><dd>Oltre 1 milione di stream su Spotify per il remix su Cr2 Records</dd></div>
+            </dl>
+            <p>DJ e producer italiano, Danny Roma intreccia percussioni latine e groove afro in un suono pensato per la pista. Con Manrix firma produzioni che hanno ricevuto il supporto di artisti come Roger Sanchez, Aaron Sevilla e Wakyin.</p>
+            <p><em>Alicante</em> ha trascorso oltre cinque mesi nelle classifiche Afro House di Beatport. Il 24 luglio 2025, Danny Roma e Manrix hanno condiviso la console con HUGEL a Hï Ibiza.</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
 
     <section class="tickets section" id="tickets" aria-labelledby="tickets-title">
       <div class="shell">

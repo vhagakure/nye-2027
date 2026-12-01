@@ -127,3 +127,8 @@ function updateLineupLayout() {
 lineupGallery.addEventListener('scroll', updateLineupPagination, { passive: true });
 lineupMobile.addEventListener('change', updateLineupLayout);
 updateLineupLayout();
+
+for (const trigger of document.querySelectorAll('.artist-trigger')) {
+  const profile = document.getElementById(trigger.getAttribute('aria-controls'));
+  trigger.addEventListener('click', () => profile.showModal());
+}
