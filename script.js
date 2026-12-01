@@ -132,3 +132,17 @@ for (const trigger of document.querySelectorAll('.artist-trigger')) {
   const profile = document.getElementById(trigger.getAttribute('aria-controls'));
   trigger.addEventListener('click', () => profile.showModal());
 }
+
+for (const trigger of document.querySelectorAll('.artist-video-trigger')) {
+  const video = document.getElementById(trigger.getAttribute('aria-controls'));
+  const dialog = trigger.closest('dialog');
+  trigger.addEventListener('click', () => {
+    video.hidden = false;
+    trigger.hidden = true;
+    video.focus();
+    video.play().catch(() => {
+      // I controlli nativi rimangono disponibili se il browser richiede un altro tap.
+    });
+  });
+  dialog.addEventListener('close', () => video.pause());
+}

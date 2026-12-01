@@ -579,3 +579,29 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
   .artist-photo { height: min(39dvh, 310px); object-position: center 35%; }
   .artist-content { padding: 1rem 1rem calc(1.5rem + env(safe-area-inset-bottom)); }
 }
+
+.artist-video { margin: 1.1rem 0 1.25rem; }
+.artist-video-trigger {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: .8rem;
+  padding: .5rem;
+  text-align: start;
+  color: var(--cream);
+  border: 1px solid #ff85686e;
+  background: #281014;
+}
+.artist-video-trigger:hover { border-color: var(--accent); background: #341519; }
+.artist-video-trigger img { width: 76px; height: 66px; object-fit: cover; object-position: center 38%; }
+.artist-video-trigger strong, .artist-video-trigger small { display: block; }
+.artist-video-trigger small { color: var(--muted); margin-block-start: .2rem; }
+.artist-video video {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin-inline: auto;
+  background: #0a0506;
+}
+.artist-video video[hidden] { display: none; }
