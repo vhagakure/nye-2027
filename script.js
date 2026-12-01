@@ -1,0 +1,129 @@
+// Inserire i due collegamenti ufficiali prima del lancio.
+const bookingLinks = {
+  dinner: '',
+  party: '',
+};
+
+const bookingOptions = [
+  { key: 'dinner', id: 'dinner-booking', label: 'Prenota su WhatsApp', style: 'button-primary' },
+  { key: 'party', id: 'party-tickets', label: 'Acquista il biglietto', style: 'button-outline' },
+];
+
+for (const { key, id, label, style } of bookingOptions) {
+  const url = bookingLinks[key];
+  if (!url) continue;
+
+  const link = document.createElement('a');
+  link.className = `button ${style}`;
+  link.href = url;
+  link.textContent = label;
+  for (const shortcut of document.querySelectorAll(`[data-booking="${key}"]`)) {
+    shortcut.href = url;
+  }
+  document.querySelector(`#${id} .booking-status`)?.replaceWith(link);
+}
+
+const header = document.querySelector('.site-header');
+const menu = document.querySelector('.site-nav');
+const menuToggle = document.querySelector('.menu-toggle');
+const narrowScreen = matchMedia('(max-width: 760px)');
+
+function setMenuOpen(open) {
+  menu.hidden = narrowScreen.matches && !open;
+  menuToggle.hidden = !narrowScreen.matches;
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.textContent = open ? 'Chiudi' : 'Menu';
+}
+
+setMenuOpen(false);
+narrowScreen.addEventListener('change', () => setMenuOpen(false));
+menuToggle.addEventListener('click', () => setMenuOpen(menu.hidden));
+
+menu.addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (link && narrowScreen.matches) {
+    setMenuOpen(false);
+    const destination = document.querySelector(link.hash);
+    destination.setAttribute('tabindex', '-1');
+    destination.focus({ preventScroll: true });
+  }
+});
+
+header.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+
+const hero = document.querySelector('.hero');
+const interactiveLighting = matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
+let nextFrame = 0;
+
+hero.addEventListener('pointermove', (event) => {
+  if (!interactiveLighting.matches || event.pointerType === 'touch') return;
+
+  const { clientX, clientY } = event;
+  cancelAnimationFrame(nextFrame);
+  nextFrame = requestAnimationFrame(() => {
+    const bounds = hero.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (clientX - bounds.left) / bounds.width));
+    const y = Math.min(1, Math.max(0, (clientY - bounds.top) / bounds.height));
+    hero.style.setProperty('--beam-x', `${x * 100}%`);
+    hero.style.setProperty('--beam-y', `${y * 100}%`);
+    hero.style.setProperty('--tube-top', String(Math.max(0.18, 1 - y)));
+    hero.style.setProperty('--tube-bottom', String(Math.max(0.18, y)));
+    hero.classList.add('is-lit');
+  });
+}, { passive: true });
+
+function resetLighting() {
+  cancelAnimationFrame(nextFrame);
+  hero.classList.remove('is-lit');
+}
+
+hero.addEventListener('pointerleave', resetLighting);
+hero.addEventListener('pointercancel', resetLighting);
+window.addEventListener('blur', resetLighting);
+interactiveLighting.addEventListener('change', resetLighting);
+
+const lineupGallery = document.querySelector('#lineup-gallery');
+const lineupCards = [...lineupGallery.children];
+const lineupPagination = document.querySelector('.lineup-pagination');
+const lineupDots = [...lineupPagination.querySelectorAll('button')];
+const lineupMobile = matchMedia('(max-width: 760px)');
+const lineupReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function lineupCardOffset(card) {
+  return card.getBoundingClientRect().left - lineupCards[0].getBoundingClientRect().left;
+}
+
+function updateLineupPagination() {
+  const step = lineupCardOffset(lineupCards[1]);
+  if (step <= 0) return;
+
+  const index = Math.max(0, Math.min(lineupCards.length - 1, Math.round(lineupGallery.scrollLeft / step)));
+  const currentDot = lineupPagination.querySelector('[aria-current="true"]');
+  if (currentDot === lineupDots[index]) return;
+  currentDot?.removeAttribute('aria-current');
+  lineupDots[index].setAttribute('aria-current', 'true');
+}
+
+lineupDots.forEach((dot, index) => {
+  dot.addEventListener('click', () => {
+    lineupGallery.scrollTo({
+      left: lineupCardOffset(lineupCards[index]),
+      behavior: lineupReducedMotion.matches ? 'instant' : 'smooth',
+    });
+  });
+});
+
+function updateLineupLayout() {
+  lineupGallery.tabIndex = lineupMobile.matches ? 0 : -1;
+  lineupPagination.hidden = !lineupMobile.matches;
+  if (lineupMobile.matches) updateLineupPagination();
+}
+
+lineupGallery.addEventListener('scroll', updateLineupPagination, { passive: true });
+lineupMobile.addEventListener('change', updateLineupLayout);
+updateLineupLayout();
