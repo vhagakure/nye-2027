@@ -462,3 +462,55 @@ details a { text-decoration: underline; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+.dinner-menu, .dinner-menu:last-child {
+  max-width: 39rem;
+  margin-block: 0 1rem;
+  border: 1px solid #ff85686e;
+  background: #210f12ed;
+}
+.dinner-menu > summary { padding: .8rem 1rem; min-height: 48px; }
+.dinner-menu > summary:focus-visible { outline-offset: -3px; }
+.dinner-menu-body { padding: 0 1rem .7rem; }
+.menu-course { padding-block-start: .65rem; }
+.menu-course h3 {
+  color: var(--accent);
+  font: 700 .8rem/1.35 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.menu-course ul { margin: .25rem 0 0; padding: 0; list-style: none; }
+.menu-dish { position: relative; min-height: 54px; padding: .8rem 0; border-top: 1px solid var(--rule); }
+.menu-dish > strong, .dinner-menu .menu-description { display: block; padding: 0 3rem 0 0; }
+.dinner-menu .menu-description { margin-top: .2rem; font-size: .875rem; line-height: 1.5; }
+.menu-info, .menu-info:last-child { border: 0; }
+.menu-info > summary {
+  position: absolute;
+  top: .28rem;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+.dinner-menu .menu-info > summary::after { content: none; }
+.menu-info > summary span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #ff907a99;
+  border-radius: 50%;
+  color: var(--cream);
+  font: italic 700 .875rem/1 Georgia, serif;
+}
+.menu-info[open] > summary span, .menu-info > summary:hover span { background: #6b2925; }
+.dinner-menu .menu-allergens {
+  margin-top: .55rem;
+  padding: .55rem .65rem;
+  border-inline-start: 2px solid var(--accent);
+  background: #11090a;
+  font-size: .875rem;
+  line-height: 1.55;
+}
