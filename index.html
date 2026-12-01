@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=danny-alicante">
+  <link rel="stylesheet" href="styles.css?v=danny-video-play">
   <script src="script.js?v=danny-alicante" defer></script>
 </head>
 <body>
@@ -266,9 +266,11 @@
               <div><dt>Marianela</dt><dd>Oltre 1 milione di stream su Spotify per il remix su Cr2 Records</dd></div>
             </dl>
             <figure class="artist-video">
-              <button type="button" class="artist-video-trigger" aria-controls="danny-alicante-video">
-                <img src="assets/danny-roma-alicante-poster.webp" width="480" height="854" alt="" loading="lazy" decoding="async">
-                <span><strong>Senti che vibes!</strong><small>«Alicante» dal vivo</small></span>
+              <button type="button" class="artist-video-trigger" aria-controls="danny-alicante-video" aria-label="Senti che vibes! Riproduci il video Danny Roma Live – Alicante">
+                <span class="artist-video-thumb" aria-hidden="true">
+                  <img src="assets/danny-roma-alicante-poster.webp" width="480" height="854" alt="" loading="lazy" decoding="async">
+                </span>
+                <span><strong>Senti che vibes!</strong><small>Danny Roma Live – Alicante</small></span>
               </button>
               <video id="danny-alicante-video" aria-label="Alicante dal vivo" controls playsinline preload="none" poster="assets/danny-roma-alicante-poster.webp" width="480" height="854" hidden>
                 <source src="assets/danny-roma-alicante-live.mp4" type="video/mp4">

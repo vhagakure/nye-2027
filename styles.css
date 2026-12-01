@@ -605,3 +605,29 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
   background: #0a0506;
 }
 .artist-video video[hidden] { display: none; }
+
+.artist-video-thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.artist-video-thumb img { grid-area: 1 / 1; }
+.artist-video-thumb::before, .artist-video-thumb::after {
+  content: '';
+  grid-area: 1 / 1;
+  z-index: 1;
+  pointer-events: none;
+}
+.artist-video-thumb::before {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #fff3e5b3;
+  border-radius: 50%;
+  background: #100709c9;
+}
+.artist-video-thumb::after {
+  margin-inline-start: 3px;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid var(--cream);
+}
