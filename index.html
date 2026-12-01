@@ -232,7 +232,10 @@
           </button>
         </li>
         <li class="lineup-card">
-          <img src="assets/marco-ninni.webp?v=lineup-final" width="1080" height="1350" alt="Marco Ninni" loading="lazy" decoding="async">
+          <button type="button" class="artist-trigger" aria-label="Scopri l’artista Marco Ninni" aria-haspopup="dialog" aria-controls="artist-marco-ninni">
+            <img src="assets/marco-ninni.webp?v=lineup-final" width="1080" height="1350" alt="Marco Ninni" loading="lazy" decoding="async">
+            <span>Scopri l’artista</span>
+          </button>
         </li>
         <li class="lineup-card">
           <img src="assets/sandrone.webp?v=lineup-final" width="1080" height="1350" alt="Sandrone" loading="lazy" decoding="async">
@@ -279,6 +282,41 @@
             </figure>
             <p>DJ e producer italiano, Danny Roma intreccia percussioni latine e groove afro in un suono pensato per la pista. Con Manrix firma produzioni che hanno ricevuto il supporto di artisti come Roger Sanchez, Aaron Sevilla e Wakyin.</p>
             <p><em>Alicante</em> ha trascorso oltre cinque mesi nelle classifiche Afro House di Beatport. Il 24 luglio 2025, Danny Roma e Manrix hanno condiviso la console con HUGEL a Hï Ibiza.</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="artist-dialog" id="artist-marco-ninni" aria-labelledby="artist-marco-title">
+      <form method="dialog" class="artist-close-form">
+        <button type="submit" class="artist-close" autofocus>Chiudi</button>
+      </form>
+      <div class="artist-dialog-scroll">
+        <div class="artist-profile">
+          <img class="artist-photo" src="assets/marco-ninni-profile.webp" width="960" height="1438" alt="Ritratto di Marco Ninni di profilo, con cuffie e occhiali" loading="lazy" decoding="async">
+          <div class="artist-content">
+            <p class="eyebrow">EDM · Tech House · Trance</p>
+            <h2 id="artist-marco-title">Marco Ninni</h2>
+            <p class="artist-lead">Dalla Puglia ai club internazionali, in console dal 2000.</p>
+            <dl class="artist-highlights">
+              <div><dt>Cocoricò e Praja</dt><dd>In console a Riccione e Gallipoli</dd></div>
+              <div><dt>Set nel mondo</dt><dd>Tappe in Belgio, Thailandia, Stati Uniti, Spagna, Svizzera e Romania</dd></div>
+              <div><dt>WASTED</dt><dd>Produzione originale disponibile in streaming</dd></div>
+            </dl>
+            <figure class="artist-video">
+              <button type="button" class="artist-video-trigger" aria-controls="marco-ninni-live-video" aria-label="Senti che vibes! Riproduci il video Marco Ninni Live">
+                <span class="artist-video-thumb" aria-hidden="true">
+                  <img src="assets/marco-ninni-live-poster.webp" width="432" height="768" alt="" loading="lazy" decoding="async">
+                </span>
+                <span><strong>Senti che vibes!</strong><small>Marco Ninni Live</small></span>
+              </button>
+              <video id="marco-ninni-live-video" aria-label="Marco Ninni Live" controls playsinline preload="none" poster="assets/marco-ninni-live-poster.webp" width="432" height="768" hidden>
+                <source src="assets/marco-ninni-live.mp4" type="video/mp4">
+                <a href="assets/marco-ninni-live.mp4">Apri il video di Marco Ninni</a>
+              </video>
+            </figure>
+            <p>Nato a Mola di Bari, Marco Ninni scopre la console guardando un DJ in un videoclip. Da quella prima curiosità nasce un percorso che lo porta dai club pugliesi a Riccione e oltre l’Italia.</p>
+            <p>Nei suoi set, l’EDM incontra la trance, la spinta della tech house e le sonorità bass house, future house ed electro. <em>WASTED</em> porta questa ricerca anche nelle sue produzioni.</p>
           </div>
         </div>
       </div>
