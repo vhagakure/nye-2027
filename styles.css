@@ -295,33 +295,13 @@ h2 em, h3 em { font-weight: inherit; }
 }
 .lineup-card {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border: 1px solid #ff6a534d;
   background: #210b0b;
   transition: box-shadow .25s ease, border-color .25s ease;
 }
 .lineup-card img { width: 100%; height: 100%; object-fit: contain; }
-.lineup-card-type {
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  background: radial-gradient(ellipse at 50% 62%, #3b1111, #140709 72%);
-}
-.lineup-card-type::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: url('assets/yuppies-neon-frame.webp') center / cover no-repeat;
-  mix-blend-mode: screen;
-  opacity: .48;
-}
-.lineup-card-type span {
-  font: italic 600 clamp(2.2rem, 5.2vw, 5.5rem)/1 var(--serif);
-  text-transform: uppercase;
-  text-shadow: 0 0 24px #ff5b47a3;
-}
 .lineup-pagination { display: none; }
 @media (hover: hover) {
   .lineup-card:hover {
@@ -422,7 +402,6 @@ details a { text-decoration: underline; }
   .lineup-gallery::-webkit-scrollbar { display: none; }
   .lineup-gallery:focus-visible { outline-offset: -2px; }
   .lineup-card { scroll-snap-align: start; }
-  .lineup-card-type span { font-size: clamp(3rem, 14vw, 6rem); }
   .lineup-pagination { display: flex; justify-content: center; margin-block-start: .4rem; }
   .lineup-pagination button {
     display: grid;
