@@ -514,3 +514,9 @@ details a { text-decoration: underline; }
   font-size: .875rem;
   line-height: 1.55;
 }
+
+.dinner-menu-booking { margin-block: .65rem .25rem; }
+.dinner-menu[open] + .button[data-booking="dinner"] { display: none; }
+@media (max-width: 760px) {
+  .dinner-menu-booking { width: 100%; }
+}
