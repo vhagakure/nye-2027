@@ -639,3 +639,8 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
     aspect-ratio: 2 / 3;
   }
 }
+
+.dinner-terms { max-width: 39rem; margin-block-end: 1.2rem; }
+.dinner-price { margin-block: 0 .4rem; }
+.dinner-price strong { font-size: 1.55rem; }
+.dinner-age { max-width: 50ch; margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
