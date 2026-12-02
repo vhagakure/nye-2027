@@ -631,3 +631,11 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
   border-bottom: 6px solid transparent;
   border-left: 9px solid var(--cream);
 }
+
+.artist-photo-sandrone { object-position: 59% 40%; }
+@media (min-width: 761px) {
+  .artist-photo-sandrone {
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+}

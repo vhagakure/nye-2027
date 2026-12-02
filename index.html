@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=danny-video-play">
+  <link rel="stylesheet" href="styles.css?v=sandrone-profile">
   <script src="script.js?v=danny-alicante" defer></script>
 </head>
 <body>
@@ -238,7 +238,10 @@
           </button>
         </li>
         <li class="lineup-card">
-          <img src="assets/sandrone.webp?v=lineup-final" width="1080" height="1350" alt="Sandrone" loading="lazy" decoding="async">
+          <button type="button" class="artist-trigger" aria-label="Scopri l’artista Sandrone" aria-haspopup="dialog" aria-controls="artist-sandrone">
+            <img src="assets/sandrone.webp?v=lineup-final" width="1080" height="1350" alt="Sandrone" loading="lazy" decoding="async">
+            <span>Scopri l’artista</span>
+          </button>
         </li>
         <li class="lineup-card">
           <img src="assets/zonno.webp?v=lineup-final" width="1080" height="1350" alt="Zonno" loading="lazy" decoding="async">
@@ -317,6 +320,29 @@
             </figure>
             <p>Nato a Mola di Bari e in console dal 2000, Marco Ninni ha costruito il suo percorso nei club italiani e ha portato i suoi set negli Stati Uniti e in Thailandia, con tappe anche in Belgio, Spagna, Svizzera e Romania.</p>
             <p>Nei suoi set, l’EDM incontra la trance, la spinta della tech house e le sonorità bass house, future house ed electro. <em>WASTED</em> porta questa ricerca anche nelle sue produzioni.</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="artist-dialog" id="artist-sandrone" aria-labelledby="artist-sandrone-title">
+      <form method="dialog" class="artist-close-form">
+        <button type="submit" class="artist-close" autofocus>Chiudi</button>
+      </form>
+      <div class="artist-dialog-scroll">
+        <div class="artist-profile">
+          <img class="artist-photo artist-photo-sandrone" src="assets/sandrone-profile.webp" width="1440" height="960" alt="Sandrone in cuffia alla console, sotto una luce arancione" loading="lazy" decoding="async">
+          <div class="artist-content">
+            <p class="eyebrow">House · Bari</p>
+            <h2 id="artist-sandrone-title">Sandrone</h2>
+            <p class="artist-lead">Dalle notti di Yuppies in Puglia alla console del NOVA.</p>
+            <dl class="artist-highlights">
+              <div><dt>Yuppies</dt><dd>Co-fondatore del format</dd></div>
+              <div><dt>In Puglia</dt><dd>Macramè, Calderisi Mare, Masseria Capece e Masseria Pietrasole</dd></div>
+              <div><dt>Al NOVA</dt><dd>DJ set house per il party di Capodanno</dd></div>
+            </dl>
+            <p>Alessandro Guastella, in console Sandrone, è DJ e organizzatore di eventi nella scena del clubbing barese. Con Yuppies ha portato il format in giro per la Puglia, dai beach club di Monopoli alle masserie.</p>
+            <p>Per Capodanno al NOVA torna in console con un set house fatto di groove ed energia, pensato per far ballare la pista.</p>
           </div>
         </div>
       </div>
