@@ -248,7 +248,10 @@
           </button>
         </li>
         <li class="lineup-card">
-          <img src="assets/zonno.webp?v=lineup-final" width="1080" height="1350" alt="Zonno" loading="lazy" decoding="async">
+          <button type="button" class="artist-trigger" aria-label="Scopri l’artista Zonno" aria-haspopup="dialog" aria-controls="artist-zonno">
+            <img src="assets/zonno.webp?v=lineup-final" width="1080" height="1350" alt="Zonno" loading="lazy" decoding="async">
+            <span>Scopri l’artista</span>
+          </button>
         </li>
       </ul>
       <div class="lineup-pagination" role="group" aria-label="Scegli un manifesto" hidden>
@@ -347,6 +350,28 @@
             </dl>
             <p>Alessandro Guastella, in console Sandrone, è DJ e organizzatore di eventi nella scena del clubbing barese. Con Yuppies ha portato il format in giro per la Puglia, dai beach club di Monopoli alle masserie.</p>
             <p>Per Capodanno al NOVA torna in console con un set house fatto di groove ed energia, pensato per far ballare la pista.</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="artist-dialog" id="artist-zonno" aria-labelledby="artist-zonno-title">
+      <form method="dialog" class="artist-close-form">
+        <button type="submit" class="artist-close" autofocus>Chiudi</button>
+      </form>
+      <div class="artist-dialog-scroll">
+        <div class="artist-profile">
+          <img class="artist-photo" src="assets/zonno-foto-bio.jpeg" width="853" height="1280" alt="Ritratto in bianco e nero di Zonno con occhiali da sole" loading="lazy" decoding="async">
+          <div class="artist-content">
+            <p class="eyebrow">House · Elettronica</p>
+            <h2 id="artist-zonno-title">Zonno</h2>
+            <p class="artist-lead">Percussioni in primo piano e il groove della party house vintage.</p>
+            <dl class="artist-highlights">
+              <div><dt>Profilo</dt><dd>DJ e selector musicale, classe 2000</dd></div>
+              <div><dt>Sound</dt><dd>House ed elettronica</dd></div>
+              <div><dt>Al NOVA</dt><dd>DJ set per il party di Capodanno</dd></div>
+            </dl>
+            <p>Zonno intreccia house ed elettronica, con un debole per le percussioni e per i groove della party house che ha fatto la storia. Nei suoi set alterna l’energia da pista a selezioni più ricercate, lasciando spazio a sonorità inattese.</p>
           </div>
         </div>
       </div>
