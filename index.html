@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=table-guide">
-  <script src="script.js?v=danny-alicante" defer></script>
+  <link rel="stylesheet" href="styles.css?v=faq-evento">
+  <script src="script.js?v=faq-evento" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -75,9 +75,9 @@
             <li>Yuppies Party dalle 00:00</li>
           </ul>
           <div class="dinner-terms">
-            <p class="dinner-age">La Dinner Club Experience è pensata per un pubblico adulto ed è riservata agli ospiti dai 21 anni in su.</p>
+            <p class="dinner-age">Cena e party sono riservati a chi ha compiuto 21 anni.</p>
           </div>
-          <details class="dinner-menu">
+          <details class="dinner-menu" id="menu-cena">
             <summary>Scopri il menù</summary>
             <div class="dinner-menu-body">
               <section class="menu-course">
@@ -412,27 +412,51 @@
       <div class="shell faq-layout">
         <h2 id="faq-title">Good to <em>know.</em></h2>
         <div class="faq-items">
-          <details>
-            <summary>A che ora inizia la Dinner Club Experience?</summary>
-            <p>La cena inizia alle 21:00 del 31 dicembre 2026.</p>
-          </details>
-          <details>
-            <summary>A che ora inizia Yuppies Party?</summary>
-            <p>Il party inizia a mezzanotte, tra il 31 dicembre e il 1° gennaio.</p>
-          </details>
-          <details>
-            <summary>Il party è incluso nella cena?</summary>
-            <p>Sì. La Dinner Club Experience include l’accesso a Yuppies Party.</p>
-          </details>
-          <details>
-            <summary>Dove si svolge l’evento?</summary>
-            <p>Al NOVA, in Via Caduti del Lavoro 196, Bari.</p>
-          </details>
-          <details>
-            <summary>Quanto tempo abbiamo per completare il tavolo?</summary>
-            <p>Dal primo pagamento avete fino a <strong>7 giorni</strong> per aggiungere le altre quote, comunque entro il <strong>19 dicembre 2026</strong>. Trovate la scadenza esatta nella pagina del vostro tavolo.</p>
-            <p>Alla scadenza, con almeno 4 quote pagate il tavolo è confermato per il numero di ospiti paganti. Con meno di 4 quote, la prenotazione viene annullata e le quote versate vengono rimborsate.</p>
-          </details>
+          <section class="faq-group">
+            <h3>La serata</h3>
+            <details>
+              <summary>Posso venire anche solo per il party?</summary>
+              <p>Sì. Puoi scegliere la Dinner Club Experience dalle 21:00, con il party incluso, oppure raggiungerci da mezzanotte per lo Yuppies Party. La biglietteria per il solo party aprirà a breve.</p>
+            </details>
+            <details>
+              <summary>Che musica si balla?</summary>
+              <p>La house è il filo conduttore. <strong>Marco Ninni</strong> porta in consolle l’esperienza di Ultra Miami e del Ministry of Sound di Londra. Con <strong>Danny Roma</strong> la pista prende i colori dell’<strong>Afro house e della Latin house</strong>. Vuoi sentirne il ritmo? Nella sua scheda trovi «Alicante» dal vivo.</p>
+              <p><strong>Sandrone</strong>, co-fondatore di Yuppies, porta la house dei suoi party in Puglia. <strong>Zonno</strong> intreccia elettronica, percussioni e groove vintage.</p>
+              <p><a href="#lineup">Scopri i DJ</a> · <button type="button" class="faq-artist" aria-haspopup="dialog" aria-controls="artist-danny-roma">Ascolta «Alicante» dal vivo</button></p>
+            </details>
+            <details>
+              <summary>Qual è l’età minima per partecipare?</summary>
+              <p>L’intero evento è riservato a chi ha compiuto <strong>21 anni</strong>. Il limite vale sia per la Dinner Club Experience sia per l’ingresso al solo Yuppies Party.</p>
+            </details>
+            <details>
+              <summary>Dove si svolge la serata?</summary>
+              <p>Al <strong>NOVA</strong>, in Via Caduti del Lavoro 196, a Bari. <a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Caduti+del+Lavoro+196+Bari" target="_blank" rel="noopener noreferrer">Apri la mappa</a></p>
+            </details>
+          </section>
+          <section class="faq-group">
+            <h3>Il tuo tavolo</h3>
+            <details>
+              <summary>Cosa comprende la quota di 150 €?</summary>
+              <p>I <strong>150 € a persona</strong> comprendono l’intera Dinner Club Experience con la cena di Capodanno firmata Hagakure, un signature cocktail Cambé, vini e bevande. È incluso anche l’ingresso allo Yuppies Party. <a href="#menu-cena">Scopri il menù completo</a>.</p>
+            </details>
+            <details>
+              <summary>Come prenoto un tavolo per la cena?</summary>
+              <p>Indica per quante persone vuoi prenotare, <strong>da 4 a 16</strong>, e verifica gratuitamente la disponibilità. Se c’è posto, scegli quante quote pagare. Ne basta una per bloccare il tavolo. <a href="https://nyebooking.hagakuresushi.it/" target="_blank" rel="noopener noreferrer">Verifica la disponibilità del tuo tavolo</a></p>
+            </details>
+            <details>
+              <summary>Devo anticipare io per tutti?</summary>
+              <p>No. Puoi pagare solo la tua quota e condividere <strong>il link del tavolo</strong> nella chat del gruppo. Da quel link ogni amico può pagare per sé o anche per altri. Tutte le quote vengono registrate sullo stesso tavolo.</p>
+            </details>
+            <details>
+              <summary>Quanto tempo abbiamo per completare il tavolo?</summary>
+              <p>Dal primo pagamento avete <strong>fino a 7 giorni</strong>, comunque entro il <strong>19 dicembre 2026</strong>. Nella pagina del tavolo trovate il conto alla rovescia con la vostra scadenza esatta.</p>
+              <p>Se alla scadenza avete pagato almeno 4 quote, il tavolo è confermato per il numero di ospiti paganti. Con meno di 4 quote, la prenotazione viene annullata e le quote versate vengono rimborsate.</p>
+            </details>
+            <details>
+              <summary>Come segnalo allergie, intolleranze o esigenze alimentari?</summary>
+              <p>Al momento del pagamento compili una scheda per ogni ospite e indichi le sue esigenze alimentari, anche quando paghi per un’altra persona. Se dopo il pagamento devi aggiungere o correggere una segnalazione, contattaci <strong>entro il 26 dicembre 2026</strong>. <a href="https://wa.me/393468022848" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a></p>
+            </details>
+          </section>
         </div>
       </div>
     </section>

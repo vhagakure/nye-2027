@@ -128,7 +128,7 @@ lineupGallery.addEventListener('scroll', updateLineupPagination, { passive: true
 lineupMobile.addEventListener('change', updateLineupLayout);
 updateLineupLayout();
 
-for (const trigger of document.querySelectorAll('.artist-trigger')) {
+for (const trigger of document.querySelectorAll('.artist-trigger, .faq-artist')) {
   const profile = document.getElementById(trigger.getAttribute('aria-controls'));
   trigger.addEventListener('click', () => profile.showModal());
 }
@@ -146,3 +146,9 @@ for (const trigger of document.querySelectorAll('.artist-video-trigger')) {
   });
   dialog.addEventListener('close', () => video.pause());
 }
+
+const dinnerMenu = document.getElementById('menu-cena');
+document.querySelector('.faq-group a[href="#menu-cena"]').addEventListener('click', () => {
+  dinnerMenu.open = true;
+});
+if (location.hash === '#menu-cena') dinnerMenu.open = true;
