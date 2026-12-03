@@ -152,3 +152,39 @@ document.querySelector('.faq-group a[href="#menu-cena"]').addEventListener('clic
   dinnerMenu.open = true;
 });
 if (location.hash === '#menu-cena') dinnerMenu.open = true;
+
+
+const analyticsAllowed = navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
+const allowedSources = new Set('instagram stories whatsapp danny marco sandrone zonno pr qr'.split(' '));
+const rawSource = new URLSearchParams(location.search).get('src');
+const campaign = analyticsAllowed && allowedSources.has(rawSource) ? rawSource : 'unknown';
+function reportAction(action, size) {
+  if (!analyticsAllowed) return;
+  const endpoint = new URL('https://nyebooking.hagakuresushi.it/api/analytics');
+  endpoint.searchParams.set('event', action);
+  endpoint.searchParams.set('src', campaign);
+  if (size) endpoint.searchParams.set('size', String(size));
+  fetch(endpoint, {method:'POST', mode:'cors', credentials:'omit', referrerPolicy:'origin', keepalive:true}).catch(() => {});
+}
+if (['vhagakure.github.io','nye.hagakuresushi.it'].includes(location.hostname)) {
+  reportAction('landing');
+  dinnerMenu.addEventListener('toggle', () => { if (dinnerMenu.open) reportAction('menu'); });
+  const artistEvents = {'artist-danny-roma':'danny', 'artist-marco-ninni':'marco', 'artist-sandrone':'sandrone', 'artist-zonno':'zonno'};
+  for (const trigger of document.querySelectorAll('.artist-trigger, .faq-artist')) {
+    trigger.addEventListener('click', () => {
+      const action = artistEvents[trigger.getAttribute('aria-controls')];
+      if (action) reportAction(action);
+    });
+  }
+  document.getElementById('danny-alicante-video')?.addEventListener('playing', () => reportAction('alicante'), {once:true});
+  for (const link of document.querySelectorAll('a[href^="https://nyebooking.hagakuresushi.it/"]')) {
+    const target = new URL(link.href);
+    if (campaign !== 'unknown') {
+      target.searchParams.set('src', campaign);
+      link.href = target.href;
+    }
+    const action = link.closest('.mobile-booking') ? 'cta_mobile' : link.closest('#faq') ? 'cta_faq'
+      : link.closest('#tickets') ? 'cta_guide' : 'cta_dinner';
+    link.addEventListener('click', () => reportAction(action));
+  }
+}
