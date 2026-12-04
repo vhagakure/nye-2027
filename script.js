@@ -1,28 +1,3 @@
-// Inserire i due collegamenti ufficiali prima del lancio.
-const bookingLinks = {
-  dinner: '',
-  party: '',
-};
-
-const bookingOptions = [
-  { key: 'dinner', id: 'dinner-booking', label: 'Prenota su WhatsApp', style: 'button-primary' },
-  { key: 'party', id: 'party-tickets', label: 'Acquista il biglietto', style: 'button-outline' },
-];
-
-for (const { key, id, label, style } of bookingOptions) {
-  const url = bookingLinks[key];
-  if (!url) continue;
-
-  const link = document.createElement('a');
-  link.className = `button ${style}`;
-  link.href = url;
-  link.textContent = label;
-  for (const shortcut of document.querySelectorAll(`[data-booking="${key}"]`)) {
-    shortcut.href = url;
-  }
-  document.querySelector(`#${id} .booking-status`)?.replaceWith(link);
-}
-
 const header = document.querySelector('.site-header');
 const menu = document.querySelector('.site-nav');
 const menuToggle = document.querySelector('.menu-toggle');
