@@ -368,8 +368,8 @@ h2 em, h3 em { font-weight: inherit; }
 }
 .party-fares dt { font-weight: 700; }
 .party-fares dd { margin: 0; }
-.fare-total { justify-self: end; font: 500 1.65rem/1.15 var(--serif); white-space: nowrap; }
-.fare-detail { grid-column: 1 / -1; color: var(--muted); font-size: .875rem; }
+.fare-price { justify-self: end; font: 500 1.65rem/1.15 var(--serif); white-space: nowrap; }
+.fare-detail { grid-column: 1 / -1; text-align: end; color: var(--muted); font-size: .875rem; }
 
 .faq { background: #15090c; }
 details { border-top: 1px solid var(--rule); }
