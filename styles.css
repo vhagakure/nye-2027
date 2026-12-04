@@ -719,3 +719,13 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
 .faq-group p { max-width: 62ch; }
 .faq-group a, .faq-artist { color: var(--cream); text-underline-offset: .2em; }
 .faq-artist { padding: .3rem 0; border: 0; background: none; font: inherit; text-decoration: underline; }
+
+.faq-support {
+  margin-block-start: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-inline-start: 2px solid var(--accent);
+  background: linear-gradient(110deg, #281216, #1a0d10);
+}
+.faq-support h3 { font-size: clamp(1.7rem, 3vw, 2.45rem); }
+.faq-support p { max-width: 46ch; margin-block: .75rem 1.15rem; color: var(--muted); }
+.faq-support .button { min-height: 48px; }
