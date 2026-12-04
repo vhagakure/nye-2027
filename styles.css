@@ -275,7 +275,8 @@ h2 em, h3 em { font-weight: inherit; }
   height: auto;
   filter: drop-shadow(0 3px 12px #100407) drop-shadow(0 8px 26px #100407d9);
 }
-.party .button { margin-block-start: 1.35rem; }
+.party-price { margin-block-start: 1.25rem; }
+.party .button { margin-block-start: .65rem; }
 
 .lineup { background: radial-gradient(ellipse at 70% 50%, #2d1014, #100709 68%); }
 .faq-layout {
