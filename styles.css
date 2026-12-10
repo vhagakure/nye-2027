@@ -372,6 +372,69 @@ h2 em, h3 em { font-weight: inherit; }
 .fare-price { justify-self: end; font: 500 1.65rem/1.15 var(--serif); white-space: nowrap; }
 .fare-detail { grid-column: 1 / -1; text-align: end; color: var(--muted); font-size: .875rem; }
 
+.prive {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .78fr);
+  gap: clamp(2rem, 7vw, 7.5rem);
+  margin-block-start: clamp(1.6rem, 4vw, 4rem);
+  padding: clamp(1.45rem, 5vw, 4.7rem);
+  border-block: 1px solid #ff8a754f;
+  background: #17090d;
+  scroll-margin-block-start: 1rem;
+}
+.prive::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(18, 6, 9, .94) 7%, rgba(28, 6, 12, .70) 48%, rgba(20, 8, 12, .93) 84%),
+    url("assets/yuppies-crimson-trails.webp") center 48% / cover;
+}
+.prive h3 {
+  margin: .16em 0 .30em;
+  font-size: clamp(3.2rem, 6.6vw, 6.5rem);
+  line-height: .96;
+  color: var(--cream);
+}
+.prive h3 i { font-weight: 500; color: #ff9580; }
+.prive-intro > p:not(.eyebrow), .prive-offer > p:not(.prive-price) { color: #dfcfca; line-height: 1.55; }
+.prive-intro p.prive-lead { margin-bottom: .12rem; font-weight: 700; color: var(--cream); }
+.prive-zones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  margin: clamp(1.35rem, 3vw, 2.1rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.prive-zones li { display: flex; align-items: baseline; gap: .45rem; }
+.prive-zones strong { font: 500 clamp(1.8rem, 3.8vw, 3rem)/1 var(--serif); color: var(--cream); }
+.prive-zones span { font-size: .875rem; letter-spacing: .02em; color: #e3cfca; }
+.prive-offer {
+  align-self: center;
+  max-width: 28rem;
+  border-inline-start: 1px solid #ffac9257;
+  padding-inline-start: clamp(1.25rem, 3.7vw, 3.5rem);
+}
+.prive-price { margin: 0 0 .6rem; font: 500 clamp(3rem, 5vw, 5rem)/1.07 var(--serif); letter-spacing: -.05em; }
+.prive-price span { font: 500 1rem var(--sans); letter-spacing: normal; }
+.prive-offer p strong { color: var(--cream); }
+.prive-offer .button { margin-top: 1.4rem; }
+
+@media (max-width: 740px) {
+  .prive { grid-template-columns: 1fr; gap: 1.45rem; }
+  .prive-offer { max-width: none; border-inline: 0; border-top: 1px solid var(--rule); padding: 1.25rem 0 0; }
+  .prive-zones { gap: .65rem 1.15rem; }
+  .prive-zones li { display: grid; gap: .2rem; }
+  .prive-offer .button { width: 100%; margin-top: 1.05rem; }
+  .prive::before { background-position: center, 48% center; }
+}
+
 .faq { background: #15090c; }
 details { border-top: 1px solid var(--rule); }
 details:last-child { border-bottom: 1px solid var(--rule); }
