@@ -120,6 +120,7 @@ for (const trigger of document.querySelectorAll('.artist-video-trigger')) {
     });
   });
   dialog.addEventListener('close', () => video.pause());
+  dialog.querySelector('.artist-ticket')?.addEventListener('click', () => video.pause());
 }
 
 const dinnerMenu = document.getElementById('menu-cena');
@@ -163,3 +164,37 @@ if (['vhagakure.github.io','nye.hagakuresushi.it'].includes(location.hostname)) 
     link.addEventListener('click', () => reportAction(action));
   }
 }
+
+// Links from the newsletter open the same dialog as the artist poster.
+function openLinkedArtist() {
+  const url = new URL(location.href);
+  const artist = url.searchParams.get('artist');
+  if (!artist || (url.hash && url.hash !== '#lineup')) return;
+
+  const trigger = [...lineupGallery.querySelectorAll('.artist-trigger')].find(
+    button => button.getAttribute('aria-controls') === 'artist-' + artist
+  );
+  if (!trigger) return;
+  const dialog = document.getElementById(trigger.getAttribute('aria-controls'));
+  const lineup = document.getElementById('lineup');
+  function showPoster() {
+    lineup.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (lineupMobile.matches) {
+      lineupGallery.scrollTo({ left: lineupCardOffset(trigger.closest('.lineup-card')), behavior: 'instant' });
+    }
+  }
+
+  showPoster();
+  trigger.focus({ preventScroll: true });
+  dialog.addEventListener('close', () => {
+    const current = new URL(location.href);
+    current.searchParams.delete('artist');
+    current.hash = 'lineup';
+    history.replaceState(history.state, '', current);
+    showPoster();
+    trigger.focus({ preventScroll: true });
+  }, { once: true });
+  trigger.click();
+}
+
+openLinkedArtist();

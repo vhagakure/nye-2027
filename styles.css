@@ -713,6 +713,7 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
 .artist-content h2 { font-size: clamp(2.7rem, 5.2vw, 5.15rem); margin-block: .12em .25em; }
 .artist-content > p:not(.eyebrow) { margin-block: .85rem 0; line-height: 1.65; }
 .artist-content .artist-lead { color: #ffc2b3; font-weight: 700; }
+.artist-ticket { width: 100%; margin-top: 1.4rem; letter-spacing: .12em; }
 .artist-highlights { margin-block: 1.15rem; }
 .artist-highlights div { display: grid; grid-template-columns: minmax(6.5rem, .45fr) minmax(0, 1fr); gap: .75rem; padding: .55rem 0; border-top: 1px solid var(--rule); }
 .artist-highlights dt { font-weight: 700; }
