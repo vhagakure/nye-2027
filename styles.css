@@ -101,19 +101,41 @@ h2 em, h3 em { font-weight: inherit; }
   grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
   align-items: center;
   gap: clamp(18px, 3vw, 46px);
-  padding-block: clamp(34px, 6vw, 92px);
+  padding-block: clamp(32px, 4vw, 60px);
 }
 .hero-copy { position: relative; z-index: 1; }
 .brand-row { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 34px); }
 .brand-row img { width: clamp(62px, 7vw, 105px); height: clamp(32px, 4vw, 56px); object-fit: contain; }
 .brand-row img:first-child { width: clamp(82px, 9.5vw, 130px); }
-.event-date { display: flex; flex-wrap: wrap; gap: .375rem 1rem; margin-block: clamp(28px, 4vw, 57px) .75rem; }
+.event-date { display: flex; flex-wrap: wrap; gap: .375rem 1rem; margin-block: clamp(20px, 2.5vw, 38px) .75rem; }
 .event-date span { color: var(--cream); }
-.hero h1 { font-size: clamp(5rem, 11vw, 11.4rem); line-height: .91; }
+.hero h1 { font-size: clamp(5rem, 10.1vw, 10.5rem); line-height: .91; }
 .hero h1 em { display: block; padding-block-end: .1em; color: var(--accent); }
 .hero-tagline { font-family: var(--serif); font-size: clamp(1.45rem, 2.65vw, 2.8rem); line-height: 1.18; }
-.hero-tagline em { display: block; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .625rem; margin-block-start: clamp(22px, 3.2vw, 42px); }
+.hero-tagline em { color: #ffb09f; }
+.dinner-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .8rem;
+  color: #ead9d3;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.hero .dinner-status { margin-top: 1.25rem; }
+.dinner-copy .dinner-status { margin: 0 0 1.1rem; }
+.sold-badge {
+  display: inline-block;
+  padding: .3rem .6rem;
+  border: 1px solid #ff8e78aa;
+  color: #ffa08c;
+  background: #290c0fd1;
+  font: 700 .7rem/1.1 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: .625rem; margin-block-start: clamp(18px, 2vw, 32px); }
 .hero-art { position: relative; display: grid; place-items: center; isolation: isolate; min-width: 0; padding: 8% 7%; }
 .mask-halo { position: absolute; inset: 7%; z-index: -2; background: radial-gradient(ellipse, #d3322569, #75101732 47%, transparent 72%); }
 .mask {
@@ -191,7 +213,6 @@ h2 em, h3 em { font-weight: inherit; }
 }
 .dinner-copy { max-width: min(58%, 700px); }
 .dinner-wordmark { width: clamp(136px, 17vw, 205px); height: auto; }
-.dinner-time { margin-block-end: .8rem; }
 .party-layout {
   display: grid;
   grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
@@ -275,8 +296,7 @@ h2 em, h3 em { font-weight: inherit; }
   height: auto;
   filter: drop-shadow(0 3px 12px #100407) drop-shadow(0 8px 26px #100407d9);
 }
-.party-price { margin-block-start: 1.25rem; }
-.party .button { margin-block-start: .65rem; }
+.party-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.3rem; }
 
 .lineup { background: radial-gradient(ellipse at 70% 50%, #2d1014, #100709 68%); }
 .faq-layout {
@@ -314,7 +334,7 @@ h2 em, h3 em { font-weight: inherit; }
 
 .tickets { background: radial-gradient(ellipse at top, #3d1216, #18080d 70%); }
 .tickets h2 { margin-block: .16em .5em; }
-.ticket-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; gap: clamp(12px, 2vw, 30px); }
+.ticket-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); }
 .ticket-card {
   display: flex;
   flex-direction: column;
@@ -326,38 +346,15 @@ h2 em, h3 em { font-weight: inherit; }
 }
 .ticket-card-party { background: linear-gradient(135deg, #2e1421, #160810 78%); }
 .ticket-card h3 { font-size: clamp(2.2rem, 4.5vw, 4.8rem); overflow-wrap: anywhere; }
-.ticket-card h3 em { display: block; }
-.ticket-card p:not(.eyebrow) { color: var(--muted); }
+.ticket-card h3 em { color: #ffa08c; }
+.ticket-card .button { margin-top: auto; width: 100%; }
+.ticket-card .eyebrow { color: #ff9684; }
+.ticket-card p:not(.eyebrow, .prive-price) { color: #dfcfca; }
+
 .dinner-invite { display: grid; justify-items: start; gap: .85rem; max-width: 40ch; }
 .dinner-invite p { color: var(--muted); line-height: 1.5; }
 .dinner-invite strong { color: var(--cream); }
 
-.table-guide { width: 100%; margin-top: .25rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-.table-guide h4 { margin: 0; font: 500 clamp(1.6rem, 3vw, 2.4rem)/1.12 var(--serif); letter-spacing: -.035em; }
-.table-steps { counter-reset: step; list-style: none; margin: 1.15rem 0 1.4rem; padding: 0; }
-.table-steps li {
-  counter-increment: step;
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  column-gap: .85rem;
-  align-items: start;
-}
-.table-steps li + li { margin-top: .9rem; }
-.table-steps li::before {
-  content: counter(step);
-  content: counter(step) / "";
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  color: var(--accent);
-  border: 1px solid #ff8a7566;
-  border-radius: 50%;
-  font-variant-numeric: tabular-nums;
-}
-.table-steps strong { display: block; font-size: 1.0625rem; line-height: 1.4; }
-.table-steps p { max-width: 42ch; margin-top: .12rem; line-height: 1.45; }
-.table-guide .button { min-height: 50px; }
 .party-fares { width: 100%; margin: 0; border-bottom: 1px solid var(--rule); }
 .party-fares > div {
   display: grid;
@@ -375,15 +372,7 @@ h2 em, h3 em { font-weight: inherit; }
 .prive {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, .78fr);
-  gap: clamp(2rem, 7vw, 7.5rem);
-  margin-block-start: clamp(1.6rem, 4vw, 4rem);
-  padding: clamp(1.45rem, 5vw, 4.7rem);
-  border-block: 1px solid #ff8a754f;
   background: #17090d;
-  scroll-margin-block-start: 1rem;
 }
 .prive::before {
   content: "";
@@ -394,47 +383,30 @@ h2 em, h3 em { font-weight: inherit; }
     linear-gradient(90deg, rgba(18, 6, 9, .94) 7%, rgba(28, 6, 12, .70) 48%, rgba(20, 8, 12, .93) 84%),
     url("assets/yuppies-crimson-trails.webp") center 48% / cover;
 }
-.prive h3 {
-  margin: .16em 0 .30em;
-  font-size: clamp(3.2rem, 6.6vw, 6.5rem);
-  line-height: .96;
-  color: var(--cream);
-}
-.prive h3 i { font-weight: 500; color: #ff9580; }
-.prive-intro > p:not(.eyebrow), .prive-offer > p:not(.prive-price) { color: #dfcfca; line-height: 1.55; }
-.prive-intro p.prive-lead { margin-bottom: .12rem; font-weight: 700; color: var(--cream); }
 .prive-zones {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1rem 2rem;
-  margin: clamp(1.35rem, 3vw, 2.1rem) 0 0;
-  padding: 0;
+  gap: .6rem 1.35rem;
   list-style: none;
+  padding: .85rem 0;
+  border-block: 1px solid var(--rule);
+  width: 100%;
+  margin: 0;
 }
-.prive-zones li { display: flex; align-items: baseline; gap: .45rem; }
-.prive-zones strong { font: 500 clamp(1.8rem, 3.8vw, 3rem)/1 var(--serif); color: var(--cream); }
-.prive-zones span { font-size: .875rem; letter-spacing: .02em; color: #e3cfca; }
-.prive-offer {
-  align-self: center;
-  max-width: 28rem;
-  border-inline-start: 1px solid #ffac9257;
-  padding-inline-start: clamp(1.25rem, 3.7vw, 3.5rem);
-}
-.prive-price { margin: 0 0 .6rem; font: 500 clamp(3rem, 5vw, 5rem)/1.07 var(--serif); letter-spacing: -.05em; }
+.prive-zones li { display: flex; align-items: baseline; gap: .4rem; }
+.prive-zones strong { font: 500 1.8rem/1 var(--serif); }
+.prive-zones span { font-size: .875rem; color: #e3cfca; }
+.prive-price { margin-bottom: .45rem; font: 500 clamp(2rem, 3vw, 3.5rem)/1.07 var(--serif); letter-spacing: -.05em; }
 .prive-price span { font: 500 1rem var(--sans); letter-spacing: normal; }
 .prive-offer p strong { color: var(--cream); }
-.prive-offer .button { margin-top: 1.4rem; }
-
-@media (max-width: 740px) {
-  .prive { grid-template-columns: 1fr; gap: 1.45rem; }
-  .prive-offer { max-width: none; border-inline: 0; border-top: 1px solid var(--rule); padding: 1.25rem 0 0; }
-  .prive-zones { gap: .65rem 1.15rem; }
-  .prive-zones li { display: grid; gap: .2rem; }
-  .prive-offer .button { width: 100%; margin-top: 1.05rem; }
-  .prive::before { background-position: center, 48% center; }
+@media (min-width: 761px) and (max-width: 1100px), (max-width: 525px) {
+  .prive-zones { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+  .prive-zones li { display: grid; gap: .25rem; }
 }
-
+@media (max-width: 760px) {
+  .mobile-booking .button { padding-inline: .5rem; }
+  .ticket-card { gap: .9rem; }
+}
 .faq { background: #15090c; }
 details { border-top: 1px solid var(--rule); }
 details:last-child { border-bottom: 1px solid var(--rule); }
@@ -515,10 +487,10 @@ details a { text-decoration: underline; }
   .hero h1 { font-size: clamp(3.85rem, 15vw, 7.5rem); }
   .hero h1 em { display: inline; }
   .hero-tagline { margin-block-start: 10px; }
-  .hero-tagline em { display: inline; }
+  .hero .dinner-status { justify-content: center; font-size: .825rem; margin-block: 1rem .5rem; }
   .event-date { justify-content: center; margin-block: 1.45rem .7rem; }
-  .hero .brand-row, .hero-actions { justify-content: center; }
-  .hero-actions { margin-block-start: 1.1rem; }
+  .hero .brand-row { justify-content: center; }
+  .hero-actions { display: none; }
   .hero-art { width: min(100%, 405px); justify-self: center; padding: 3% 12%; }
   .hero-neon-top { inset-inline-end: 4%; }
   .hero-neon-bottom { inset-inline-start: 4%; }
@@ -597,11 +569,9 @@ details a { text-decoration: underline; }
 
 @media (max-width: 760px) {
   .ticket-grid { grid-template-columns: minmax(0, 1fr); }
-  .ticket-card-party .button { width: 100%; }
 }
 @media (max-width: 350px) {
   .hero h1 { font-size: 17vw; }
-  .hero-actions .button { padding-inline: .7rem; }
   .eyebrow { letter-spacing: .1em; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -661,9 +631,8 @@ details a { text-decoration: underline; }
   line-height: 1.55;
 }
 
-.dinner-menu[open] + .button[data-booking="dinner"] { display: none; }
 @media (max-width: 760px) {
-  .table-guide .button, .dinner-invite .button { width: 100%; }
+  .dinner-invite .button { width: 100%; }
   .dinner-invite { max-width: none; }
 }
 
@@ -787,8 +756,6 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
 }
 
 .dinner-terms { max-width: 39rem; margin-block-end: 1.2rem; }
-.dinner-price { margin-block: 0 .4rem; }
-.dinner-price strong { font-size: 1.55rem; }
 .dinner-age { max-width: 50ch; margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 
 .faq-group + .faq-group { margin-top: 2rem; }
