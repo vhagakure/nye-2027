@@ -790,7 +790,7 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
 .amendola h2 { font: 400 clamp(3rem,6.6vw,6.7rem)/1.07 Georgia,serif; letter-spacing: -.05em; margin: .9rem 0 1.3rem; }
 .amendola :is(em, .eyebrow, strong) { color: #c3b27e; }
 .amendola p + p { margin-top: .8rem; }
-.amendola .button { margin: 1.5rem 1rem 1rem 0; background: #c3b27e; color: #0c0c0c; }
+.amendola .button { gap: .55rem; margin: 1.5rem 1rem 1rem 0; background: #c3b27e; color: #0c0c0c; }
 .amendola .button:hover { background: #f5edda; }
 .amendola-nova { text-decoration: underline; text-underline-offset: .25em; font-size: .86rem; }
 @media (max-width:760px) {
@@ -799,5 +799,5 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
   .amendola-inner > div { padding: 0 0 3rem; }
   .amendola .button { margin-inline: auto; }
   .amendola-nova { display:block; }
-  .dinner-alternative { font-size: .92rem; margin-top: .25rem; }
+  .dinner-alternative { max-width: 100%; gap: .6rem; font-size: .92rem; margin-top: .25rem; }
 }
