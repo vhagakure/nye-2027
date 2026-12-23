@@ -134,9 +134,9 @@ const analyticsAllowed = navigator.doNotTrack !== '1' && !navigator.globalPrivac
 const allowedSources = new Set('instagram stories whatsapp danny marco sandrone zonno pr qr'.split(' '));
 const rawSource = new URLSearchParams(location.search).get('src');
 const campaign = analyticsAllowed && allowedSources.has(rawSource) ? rawSource : 'unknown';
-function reportAction(action, size) {
+function reportAction(action, size, amendola = false) {
   if (!analyticsAllowed) return;
-  const endpoint = new URL('https://nyebooking.hagakuresushi.it/api/analytics');
+  const endpoint = new URL(amendola ? 'https://nyebooking.hagakuresushi.it/api/amendola?action=analytics' : 'https://nyebooking.hagakuresushi.it/api/analytics');
   endpoint.searchParams.set('event', action);
   endpoint.searchParams.set('src', campaign);
   if (size) endpoint.searchParams.set('size', String(size));
@@ -161,7 +161,7 @@ if (['vhagakure.github.io','nye.hagakuresushi.it'].includes(location.hostname)) 
     }
     const action = link.closest('.mobile-booking') ? 'cta_mobile' : link.closest('#faq') ? 'cta_faq'
       : link.closest('#tickets') ? 'cta_guide' : 'cta_dinner';
-    link.addEventListener('click', () => reportAction(action));
+    link.addEventListener('click', () => reportAction(action, null, target.pathname === '/amendola/'));
   }
 }
 

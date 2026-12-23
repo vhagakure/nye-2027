@@ -774,3 +774,30 @@ body:has(.artist-dialog[open]) { overflow: hidden; }
 .faq-support h3 { font-size: clamp(1.7rem, 3vw, 2.45rem); }
 .faq-support p { max-width: 46ch; margin-block: .75rem 1.15rem; color: var(--muted); }
 .faq-support .button { min-height: 48px; }
+
+/* The restaurant has its own menu and inventory. Keep the two party actions intact. */
+.dinner-alternative {
+  color: #ead9a6; border-block: 1px solid #c3b27e73; display: inline-flex; gap: 1em;
+  align-items: center; padding: .65rem .1rem; text-align: left; margin-top: .65rem;
+}
+.dinner-alternative small { display: block; color: var(--cream); }
+.dinner-alternative span + span { font-size: 1.55rem; }
+.dinner-alternative:hover, .dinner-alternative:focus-visible { color: #fff; border-color: currentColor; }
+.amendola { background: #0c0c0c; color: #f5edda; border-top: 1px solid #c3b27e50; }
+.amendola-inner { display: grid; grid-template-columns: 44% 1fr; align-items: center; max-width: 1140px; }
+.amendola-inner img { width: 100%; height: auto; mask-image: radial-gradient(ellipse, black 44%, transparent 73%); }
+.amendola-inner > div { position: relative; padding-block: 3.2rem; }
+.amendola h2 { font: 400 clamp(3rem,6.6vw,6.7rem)/1.07 Georgia,serif; letter-spacing: -.05em; margin: .9rem 0 1.3rem; }
+.amendola :is(em, .eyebrow, strong) { color: #c3b27e; }
+.amendola p + p { margin-top: .8rem; }
+.amendola .button { margin: 1.5rem 1rem 1rem 0; background: #c3b27e; color: #0c0c0c; }
+.amendola .button:hover { background: #f5edda; }
+.amendola-nova { text-decoration: underline; text-underline-offset: .25em; font-size: .86rem; }
+@media (max-width:760px) {
+  .amendola-inner { grid-template-columns: 1fr; text-align: center; }
+  .amendola-inner img { width: min(100%, 400px); margin: -5% auto max(-23%, -92px); }
+  .amendola-inner > div { padding: 0 0 3rem; }
+  .amendola .button { margin-inline: auto; }
+  .amendola-nova { display:block; }
+  .dinner-alternative { font-size: .92rem; margin-top: .25rem; }
+}
